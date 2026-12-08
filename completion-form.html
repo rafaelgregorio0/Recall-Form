@@ -1,19 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
-<title>Service Completion Form</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Service Completion Form — NorCal</title>
 <style>
   :root{
-    --bark:#3E2C23;
-    --cedar:#7A5233;
-    --sand:#F3EDE2;
+    --bark:#2E353B;
+    --cedar:#46545F;
+    --sand:#EBEDEF;
     --canvas:#FFFFFF;
-    --safety:#D9622B;
-    --ok:#3E6B4F;
-    --line:#DCD2C0;
-    --ink:#2B221B;
+    --safety:#33546D;
+    --safety-dark:#264154;
+    --ok:#2F7A4A;
+    --line:#D3D9DE;
+    --ink:#22282E;
+    --muted:#5E6B76;
+    --soft:#F1F3F5;
+    --err:#B23A2E;
+    --header-ink:#F2F4F6;
+    --header-sub:rgba(242,244,246,.78);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bark:#1B2127;
+      --cedar:#9FB2C1;
+      --sand:#12161A;
+      --canvas:#1E242A;
+      --safety:#7FA3BE;
+      --safety-dark:#7FA3BE;
+      --ok:#7FB08F;
+      --line:#39434C;
+      --ink:#E8ECEF;
+      --muted:#9AA6B0;
+      --soft:#262E36;
+      --err:#E88A7D;
+      --header-ink:#F2F4F6;
+      --header-sub:rgba(242,244,246,.75);
+      color-scheme: dark;
+    }
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;}
@@ -21,52 +49,50 @@
     background:var(--sand);
     color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    padding-bottom:60px;
+    padding-bottom:40px;
+    line-height:1.45;
   }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem;}
+
   header{
     background:var(--bark);
-    color:var(--sand);
+    color:var(--header-ink);
     padding:20px 20px 18px;
     position:relative;
     overflow:hidden;
-    display:flex;
-    align-items:center;
-    gap:14px;
   }
-  header::after{
-    content:"";
-    position:absolute;
-    right:-30px; top:-30px;
-    width:140px; height:140px;
-    border:10px solid rgba(243,237,226,0.08);
-    border-radius:6px;
-    transform:rotate(18deg);
-  }
-  header .htext{position:relative;z-index:1;}
-  header h1{
-    margin:0;
-    font-size:19px;
-    letter-spacing:0.02em;
-    font-weight:700;
-  }
+  .header-in{max-width:640px;margin:0 auto;position:relative;z-index:1;}
+  .brandline{margin:12px 0 0;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--header-sub);font-weight:700;}
+  .brandline b{color:var(--header-ink);font-size:15px;}
   header p.eyebrow{
     margin:0 0 4px;
     text-transform:uppercase;
     font-size:11px;
-    letter-spacing:0.14em;
-    color:var(--safety);
+    letter-spacing:.14em;
+    color:var(--header-sub);
     font-weight:700;
   }
-  header p.sub{
-    margin:6px 0 0;
-    font-size:13px;
-    color:rgba(243,237,226,0.75);
+  header h1{
+    margin:0;
+    font-size:23px;
+    font-weight:700;
+    letter-spacing:.01em;
   }
-  main{
-    max-width:640px;
-    margin:0 auto;
-    padding:18px 16px 0;
+  header p.sub{margin:6px 0 0;font-size:13.5px;color:var(--header-sub);max-width:46ch;}
+
+  .langbar{
+    max-width:640px;margin:14px auto 0;padding:0 16px;
+    display:flex;align-items:center;gap:10px;
   }
+  .langbar span{font-size:12.5px;color:var(--muted);font-weight:600;}
+  .lang-toggle{display:flex;border:1.5px solid var(--line);border-radius:9px;overflow:hidden;background:var(--canvas);}
+  .lang-toggle button{
+    border:none;background:transparent;color:var(--muted);
+    font-size:14px;font-weight:700;padding:10px 18px;min-height:44px;cursor:pointer;
+  }
+  .lang-toggle button.active{background:var(--cedar);color:#fff;}
+
+  main{max-width:640px;margin:0 auto;padding:16px 16px 0;}
   .card{
     background:var(--canvas);
     border:1px solid var(--line);
@@ -75,587 +101,1030 @@
     margin-bottom:16px;
   }
   .card h2{
-    font-size:13px;
-    text-transform:uppercase;
-    letter-spacing:0.08em;
-    color:var(--cedar);
-    margin:0 0 14px;
-    display:flex;
-    align-items:center;
-    gap:8px;
+    font-size:13px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--cedar);margin:0 0 6px;
+    display:flex;align-items:center;gap:8px;
   }
   .card h2 .num{
-    width:20px;height:20px;
-    border-radius:50%;
-    background:var(--cedar);
-    color:var(--sand);
-    font-size:11px;
-    display:flex;align-items:center;justify-content:center;
-    flex-shrink:0;
+    width:22px;height:22px;border-radius:50%;
+    background:var(--cedar);color:#fff;font-size:12px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
   }
-  label{
-    display:block;
-    font-size:13px;
-    font-weight:600;
-    margin:0 0 6px;
-    color:var(--ink);
-  }
+  .card .hint{font-size:13px;color:var(--muted);margin:0 0 14px;}
+  label{display:block;font-size:13.5px;font-weight:600;margin:0 0 6px;color:var(--ink);}
   .field{margin-bottom:14px;}
   .field:last-child{margin-bottom:0;}
-  input[type=text], input[type=date], textarea{
-    width:100%;
-    font-size:16px;
-    padding:11px 12px;
-    border:1.5px solid var(--line);
-    border-radius:8px;
-    background:#fff;
-    font-family:inherit;
-    color:var(--ink);
+  input[type=text],input[type=tel],input[type=date],textarea,select{
+    width:100%;font-size:16px;padding:12px;
+    border:1.5px solid var(--line);border-radius:8px;
+    background:var(--canvas);font-family:inherit;color:var(--ink);
   }
-  input:focus, textarea:focus{
-    outline:none;
-    border-color:var(--cedar);
-  }
-  textarea{resize:vertical;min-height:90px;line-height:1.4;}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--cedar);}
+  textarea{resize:vertical;min-height:84px;line-height:1.45;}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  @media (max-width:420px){.grid2{grid-template-columns:1fr;}}
+  @media (max-width:440px){.grid2{grid-template-columns:1fr;}}
 
-  .equip-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:10px;
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media (max-width:440px){.opt-grid{grid-template-columns:1fr;}}
+  .opt{
+    border:1.5px solid var(--line);border-radius:8px;
+    padding:12px 10px;display:flex;align-items:center;gap:10px;
+    cursor:pointer;font-size:14.5px;font-weight:600;user-select:none;
+    min-height:48px;background:var(--canvas);
   }
-  .equip-opt{
-    border:1.5px solid var(--line);
-    border-radius:8px;
-    padding:12px 10px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    cursor:pointer;
-    font-size:14px;
-    font-weight:600;
-    transition:border-color .15s, background .15s;
-    user-select:none;
+  .opt input{
+    appearance:none;-webkit-appearance:none;
+    width:22px;height:22px;min-height:22px;
+    border:2px solid var(--cedar);border-radius:5px;
+    flex-shrink:0;position:relative;margin:0;background:transparent;cursor:pointer;
   }
-  .equip-opt input{display:none;}
-  .equip-opt .box{
-    width:20px;height:20px;
-    border:2px solid var(--cedar);
-    border-radius:5px;
-    flex-shrink:0;
-    position:relative;
+  .opt input:checked{background:var(--cedar);}
+  .opt input:checked::after{
+    content:"";position:absolute;left:6px;top:2px;width:6px;height:12px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);
   }
-  .equip-opt input:checked + .box{
-    background:var(--cedar);
+  .opt input[type=radio]{border-radius:50%;}
+  .opt input[type=radio]:checked{background:transparent;}
+  .opt input[type=radio]:checked::after{
+    content:"";position:absolute;left:4px;top:4px;width:10px;height:10px;
+    border:none;background:var(--cedar);border-radius:50%;transform:none;
   }
-  .equip-opt input:checked + .box::after{
-    content:"";
-    position:absolute;
-    left:5px; top:1px;
-    width:6px; height:11px;
-    border:solid var(--sand);
-    border-width:0 2px 2px 0;
-    transform:rotate(45deg);
-  }
-  .equip-opt.checked{
-    border-color:var(--cedar);
-    background:#F8F3EA;
-  }
-  .equip-opt input[type=radio] + .box{
-    border-radius:50%;
-  }
-  .equip-opt input[type=radio]:checked + .box::after{
-    content:"";
-    position:absolute;
-    left:4px; top:4px;
-    width:8px; height:8px;
-    border:none;
-    background:var(--cedar);
-    border-radius:50%;
-    transform:none;
-  }
-  .other-row{
-    margin-top:10px;
-    display:none;
-  }
+  .opt.checked{border-color:var(--cedar);background:var(--soft);}
+  .opt input:focus-visible{outline:2px solid var(--safety);outline-offset:2px;}
+  .other-row{margin-top:10px;display:none;}
   .other-row.show{display:block;}
+  .cond-row{margin-top:12px;display:none;}
+  .cond-row.show{display:block;}
 
+  /* Walkthrough checklist */
+  .walk-list{display:flex;flex-direction:column;gap:10px;}
+  .walk-item{
+    display:flex;gap:12px;align-items:flex-start;
+    border:1.5px solid var(--line);border-radius:8px;
+    padding:13px 12px;cursor:pointer;background:var(--canvas);
+    font-size:14.5px;line-height:1.4;min-height:48px;
+  }
+  .walk-item input{
+    appearance:none;-webkit-appearance:none;
+    width:24px;height:24px;min-height:24px;
+    border:2px solid var(--cedar);border-radius:6px;
+    flex-shrink:0;position:relative;margin:1px 0 0;background:transparent;cursor:pointer;
+  }
+  .walk-item input:checked{background:var(--ok);border-color:var(--ok);}
+  .walk-item input:checked::after{
+    content:"";position:absolute;left:7px;top:3px;width:6px;height:12px;
+    border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);
+  }
+  .walk-item.checked{border-color:var(--ok);background:var(--soft);}
+  .walk-item input:focus-visible{outline:2px solid var(--safety);outline-offset:2px;}
+  .walk-progress{font-size:12.5px;color:var(--muted);margin-top:10px;font-weight:600;}
+  .walk-progress.done{color:var(--ok);}
+
+  /* Signature */
   .sig-wrap{
-    border:1.5px dashed var(--line);
-    border-radius:8px;
-    overflow:hidden;
-    background:#fcfaf6;
-    touch-action:none;
-    overscroll-behavior:contain;
-    -webkit-user-select:none;
-    user-select:none;
+    border:1.5px dashed var(--line);border-radius:8px;overflow:hidden;
+    background:#FAFBFC;touch-action:none;overscroll-behavior:contain;
+    -webkit-user-select:none;user-select:none;position:relative;
   }
-  canvas#sig{
-    width:100%;
-    height:170px;
-    display:block;
-    touch-action:none;
-    -webkit-user-select:none;
-    user-select:none;
-    -webkit-touch-callout:none;
+  .sig-wrap::after{
+    content:"✕";position:absolute;left:12px;bottom:8px;
+    color:#B9C2C9;font-size:15px;pointer-events:none;
   }
-  .sig-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-top:8px;
+  .sig-line{
+    position:absolute;left:34px;right:12px;bottom:16px;height:1px;
+    background:#D3D9DE;pointer-events:none;
   }
-  .sig-status{
-    font-size:12px;
-    color:#8A7F6E;
-  }
-  .sig-status.done{color:var(--ok);font-weight:600;}
+  canvas#sig{width:100%;height:180px;display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+  .sig-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;gap:10px;}
+  .sig-status{font-size:12.5px;color:var(--muted);}
+  .sig-status.done{color:var(--ok);font-weight:700;}
   .btn-clear{
-    background:none;
-    border:none;
-    color:var(--safety);
-    font-size:13px;
-    font-weight:700;
-    padding:6px 4px;
+    background:none;border:1.5px solid var(--line);border-radius:8px;
+    color:var(--safety);font-size:13.5px;font-weight:700;
+    padding:10px 16px;min-height:44px;cursor:pointer;
   }
-  .confirm-row{
-    display:flex;
-    gap:10px;
-    align-items:flex-start;
-    background:#F8F3EA;
-    border-radius:8px;
-    padding:12px;
-    margin-top:14px;
-    font-size:12.5px;
-    line-height:1.4;
-    color:#5A4A3A;
+  .accept-box{
+    background:var(--soft);border:1px solid var(--line);border-radius:8px;
+    padding:13px 14px;font-size:13.5px;line-height:1.55;color:var(--ink);margin-bottom:14px;
   }
-  .confirm-row input{margin-top:2px;flex-shrink:0;}
+  .stamp{font-size:12.5px;color:var(--muted);margin-top:10px;}
+  .stamp b{color:var(--ink);}
 
-  .submit-bar{
-    max-width:640px;
-    margin:0 auto;
-    padding:4px 16px 24px;
-  }
+  .submit-bar{max-width:640px;margin:0 auto;padding:2px 16px 8px;}
   button#submitBtn{
-    width:100%;
-    background:var(--safety);
-    color:#fff;
-    border:none;
-    padding:16px;
-    border-radius:9px;
-    font-size:16px;
-    font-weight:700;
-    letter-spacing:0.01em;
+    width:100%;background:var(--safety);color:#fff;border:none;
+    padding:17px;border-radius:9px;font-size:16.5px;font-weight:700;cursor:pointer;min-height:56px;
   }
-  button#submitBtn:disabled{
-    background:#C9BBA8;
-  }
-  .errmsg{
-    color:#B23A2E;
-    font-size:12.5px;
-    margin-top:6px;
-    display:none;
-  }
-  .field.err input, .field.err textarea{border-color:#B23A2E;}
-  .field.err .errmsg{display:block;}
+  button#submitBtn:active{background:var(--safety-dark);}
+  .submit-note{max-width:640px;margin:0 auto;padding:0 16px;font-size:12.5px;color:var(--muted);text-align:center;}
 
-  /* Success screen */
-  #successView{
-    display:none;
-    max-width:640px;
-    margin:0 auto;
-    padding:30px 16px 40px;
-    text-align:center;
+  .errmsg{color:var(--err);font-size:12.5px;margin-top:6px;display:none;font-weight:600;}
+  .field.err input,.field.err textarea{border-color:var(--err);}
+  .field.err .errmsg{display:block;}
+  .errmsg.block{display:block;}
+
+  /* Record view */
+  #recordView{display:none;max-width:640px;margin:0 auto;padding:26px 16px 40px;}
+  #recordView .check{
+    width:58px;height:58px;border-radius:50%;background:var(--ok);color:#fff;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 14px;
   }
-  #successView .check{
-    width:56px;height:56px;
-    border-radius:50%;
-    background:var(--ok);
-    color:#fff;
-    display:flex;align-items:center;justify-content:center;
-    margin:0 auto 16px;
-    font-size:28px;
+  #recordView .check svg{width:30px;height:30px;}
+  #recordView h2{margin:0 0 6px;font-size:20px;color:var(--ink);text-align:center;}
+  #recordView .rec-sub{color:var(--muted);font-size:14px;margin:0 0 20px;text-align:center;}
+  .record{
+    background:var(--canvas);border:1px solid var(--line);border-radius:10px;
+    padding:18px 16px;font-size:14px;line-height:1.6;
   }
-  #successView h2{margin:0 0 6px;font-size:19px;color:var(--bark);}
-  #successView p{color:#6B5D4C;font-size:14px;margin:0 0 20px;}
-  .summary{
-    text-align:left;
-    background:#fff;
-    border:1px solid var(--line);
-    border-radius:10px;
-    padding:16px;
-    font-size:13.5px;
-    line-height:1.7;
+  .record h3{
+    font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--cedar);
+    margin:16px 0 6px;
   }
-  .summary b{color:var(--cedar);}
-  .summary hr{border:none;border-top:1px solid var(--line);margin:10px 0;}
-  .actions{
-    display:flex;
-    gap:10px;
-    margin-top:18px;
-  }
+  .record h3:first-child{margin-top:0;}
+  .record .row{margin:2px 0;}
+  .record .row b{color:var(--ink);}
+  .record .lbl{color:var(--muted);font-weight:600;}
+  .record hr{border:none;border-top:1px solid var(--line);margin:12px 0;}
+  .record ul{margin:4px 0 4px 0;padding-left:20px;}
+  .record ul li{margin:2px 0;}
+  .record .sigimg{max-width:100%;border:1px solid var(--line);border-radius:6px;margin-top:6px;background:#fff;}
+  .record .accept{font-size:13px;color:var(--muted);font-style:italic;}
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
   .actions button{
-    flex:1;
-    padding:13px;
-    border-radius:8px;
-    font-weight:700;
-    font-size:14px;
-    border:1.5px solid var(--cedar);
-    background:#fff;
-    color:var(--cedar);
+    width:100%;padding:15px;border-radius:9px;font-weight:700;font-size:15px;
+    border:1.5px solid var(--cedar);background:var(--canvas);color:var(--cedar);
+    cursor:pointer;min-height:52px;
   }
-  .actions button.primary{
-    background:var(--bark);
-    color:#fff;
-    border-color:var(--bark);
-  }
+  .actions button.primary{background:var(--bark);color:#fff;border-color:var(--bark);}
+  .copy-ok{font-size:13px;color:var(--ok);font-weight:700;text-align:center;min-height:18px;margin-top:8px;}
   @media print{
-    header::after{display:none;}
-    button, .submit-bar{display:none !important;}
+    body{background:#fff;}
+    header,.langbar,.submit-bar,.submit-note,.actions,.copy-ok{display:none !important;}
+    #formView{display:none !important;}
+    #recordView{display:block !important;padding-top:0;}
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="htext">
-    <p class="eyebrow">Service order &middot; job completion</p>
-    <h1>Service Completion Form</h1>
-    <p class="sub">Fill out on site. Get the customer's signature at the end.</p>
+  <div class="header-in">
+    <p class="eyebrow" data-i18n="eyebrow">Service order · Job completion</p>
+    <h1 data-i18n="title">Service Completion Form</h1>
+    <p class="sub" data-i18n="subtitle">Filled out on site at the end of the job. The customer walks through the finished work with the technician and signs to confirm.</p>
+    <p class="brandline"><b>NorCal Assembly</b></p>
   </div>
 </header>
 
+<div id="jsWarn" style="max-width:640px;margin:14px auto 0;padding:14px 16px;background:#FDECEA;border:2px solid #B23A2E;border-radius:10px;color:#7A1F16;font-size:14.5px;line-height:1.5;">
+  <b>⚠ Signature won’t work in this preview.</b> This screen is a file preview that blocks scripts. Open the form in <b>Safari</b> or <b>Chrome</b> (use the hosted link, or Share → Open in browser).<br><br>
+  <b>⚠ A assinatura não funciona nesta pré-visualização.</b> Esta tela é uma prévia de arquivo que bloqueia scripts. Abra o formulário no <b>Safari</b> ou no <b>Chrome</b> (pelo link hospedado, ou Compartilhar → Abrir no navegador).
+</div>
+
+<div class="langbar" id="langBar">
+  <span data-i18n="langLabel">Language / Idioma</span>
+  <div class="lang-toggle" role="group" aria-label="Language">
+    <button type="button" id="langEn" class="active">EN</button>
+    <button type="button" id="langPt">PT</button>
+  </div>
+</div>
+
 <main id="formView">
 
-  <div class="card">
-    <h2><span class="num">1</span>Customer &amp; Order Info</h2>
+  <!-- 1 · Job details -->
+  <section class="card">
+    <h2><span class="num">1</span><span data-i18n="s1title">Customer &amp; job details</span></h2>
     <div class="field">
-      <label for="clientName">Customer name</label>
-      <input type="text" id="clientName" placeholder="Full name">
-      <div class="errmsg">Please enter the customer's name.</div>
+      <label for="clientName" data-i18n="fName">Customer name</label>
+      <input type="text" id="clientName" autocomplete="name" data-i18n-ph="phName" placeholder="Full name" value="">
+      <div class="errmsg" data-i18n="eName">Please enter the customer's name.</div>
     </div>
     <div class="field">
-      <label for="address">Address</label>
-      <input type="text" id="address" placeholder="Street, number, city">
-      <div class="errmsg">Please enter the address.</div>
+      <label for="address" data-i18n="fAddress">Service address</label>
+      <input type="text" id="address" autocomplete="street-address" data-i18n-ph="phAddress" placeholder="Street, number, city" value="">
+      <div class="errmsg" data-i18n="eAddress">Please enter the service address.</div>
     </div>
     <div class="grid2">
       <div class="field">
-        <label for="orderNum">Order number</label>
-        <input type="text" id="orderNum" placeholder="e.g. 10234">
-        <div class="errmsg">Please enter the order number.</div>
+        <label for="orderNum" data-i18n="fOrder">Order / job number</label>
+        <input type="text" id="orderNum" data-i18n-ph="phOrder" placeholder="e.g. 1971614" value="">
+        <div class="errmsg" data-i18n="eOrder">Please enter the order or job number.</div>
       </div>
       <div class="field">
-        <label for="visitDate">Visit date</label>
-        <input type="date" id="visitDate">
+        <label for="visitDate" data-i18n="fDate">Date of service</label>
+        <input type="date" id="visitDate" value="">
       </div>
     </div>
-  </div>
+    <div class="field">
+      <label for="clientPhone" data-i18n="fPhone">Customer phone (optional)</label>
+      <input type="tel" id="clientPhone" autocomplete="tel" placeholder="(555) 555-5555" value="">
+    </div>
+    <div class="field" style="margin-bottom:0;">
+      <label data-i18n="fServiceType">Service type</label>
+      <div class="opt-grid" id="serviceTypeGrid">
+        <label class="opt"><input type="radio" name="serviceType" value="Repair"><span data-i18n="stRepair">Repair</span></label>
+        <label class="opt"><input type="radio" name="serviceType" value="New Assembly"><span data-i18n="stNew">New assembly</span></label>
+      </div>
+      <div class="errmsg" id="serviceTypeErr" data-i18n="eServiceType">Please select the service type.</div>
+    </div>
+  </section>
 
-  <div class="card">
-    <h2><span class="num">2</span>Equipment Type</h2>
-    <div class="equip-grid" id="equipGrid">
-      <label class="equip-opt"><input type="checkbox" value="Gazebo"><span class="box"></span>Gazebo</label>
-      <label class="equip-opt"><input type="checkbox" value="Pergola"><span class="box"></span>Pergola</label>
-      <label class="equip-opt"><input type="checkbox" value="Playset"><span class="box"></span>Playset</label>
-      <label class="equip-opt"><input type="checkbox" value="Gym Equipment"><span class="box"></span>Gym Equipment</label>
-      <label class="equip-opt"><input type="checkbox" value="Sauna"><span class="box"></span>Sauna</label>
-      <label class="equip-opt"><input type="checkbox" value="Other" id="otherCheck"><span class="box"></span>Other</label>
+  <!-- 2 · Work performed -->
+  <section class="card">
+    <h2><span class="num">2</span><span data-i18n="s2title">Work performed</span></h2>
+    <p class="hint" data-i18n="s2hint">Select everything that was assembled or installed on this visit.</p>
+    <div class="opt-grid" id="equipGrid">
+      <label class="opt"><input type="checkbox" value="Gazebo"><span data-i18n="eqGazebo">Gazebo</span></label>
+      <label class="opt"><input type="checkbox" value="Pergola"><span data-i18n="eqPergola">Pergola</span></label>
+      <label class="opt"><input type="checkbox" value="Greenhouse"><span data-i18n="eqGreenhouse">Greenhouse</span></label>
+      <label class="opt"><input type="checkbox" value="Playset"><span data-i18n="eqPlayset">Playset</span></label>
+      <label class="opt"><input type="checkbox" value="Gym Equipment"><span data-i18n="eqGym">Gym equipment</span></label>
+      <label class="opt"><input type="checkbox" value="Sauna"><span data-i18n="eqSauna">Sauna</span></label>
+      <label class="opt"><input type="checkbox" value="Furniture"><span data-i18n="eqFurniture">Furniture</span></label>
+      <label class="opt"><input type="checkbox" value="Outdoor Kitchen / Bar"><span data-i18n="eqOutdoor">Outdoor kitchen / bar</span></label>
+      <label class="opt"><input type="checkbox" value="Shed / Storage"><span data-i18n="eqShed">Shed / storage</span></label>
+      <label class="opt"><input type="checkbox" value="Other" id="otherCheck"><span data-i18n="eqOther">Other</span></label>
     </div>
     <div class="other-row" id="otherRow">
-      <input type="text" id="otherText" placeholder="Specify equipment">
+      <input type="text" id="otherText" data-i18n-ph="phOther" placeholder="Specify the item" value="">
     </div>
-    <div class="errmsg" id="equipErr" style="display:none;margin-top:10px;">Please select at least one equipment type.</div>
-  </div>
-
-  <div class="card">
-    <h2><span class="num">3</span>Order Completion</h2>
-    <label>Was the service order 100% completed?</label>
-    <div class="equip-grid" id="completeGrid" style="margin-bottom:14px;">
-      <label class="equip-opt" data-group="complete"><input type="radio" name="complete" value="Yes"><span class="box"></span>Yes</label>
-      <label class="equip-opt" data-group="complete"><input type="radio" name="complete" value="No"><span class="box"></span>No</label>
+    <div class="errmsg" id="equipErr" data-i18n="eEquip">Please select at least one item.</div>
+    <div class="field" style="margin-top:14px;">
+      <label for="workDesc" data-i18n="fWorkDesc">Description of the work done</label>
+      <textarea id="workDesc" data-i18n-ph="phWorkDesc" placeholder="What was assembled/installed, model, size, where it was placed…"></textarea>
+      <div class="errmsg" data-i18n="eWorkDesc">Please describe the work that was done.</div>
     </div>
-    <div class="errmsg" id="completeErr" style="display:none;margin-bottom:14px;">Please select Yes or No.</div>
+  </section>
 
+  <!-- 3 · Completion status -->
+  <section class="card">
+    <h2><span class="num">3</span><span data-i18n="s3title">Completion status</span></h2>
+    <label data-i18n="fComplete">Was the job fully completed on this visit?</label>
+    <div class="opt-grid" id="completeGrid">
+      <label class="opt"><input type="radio" name="complete" value="Fully completed"><span data-i18n="cYes">Yes — 100% completed</span></label>
+      <label class="opt"><input type="radio" name="complete" value="Partially completed"><span data-i18n="cNo">No — partially completed</span></label>
+    </div>
+    <div class="errmsg" id="completeErr" data-i18n="eComplete">Please select one option.</div>
+    <div class="cond-row" id="remainRow">
+      <div class="field" style="margin-bottom:0;">
+        <label for="remainText" data-i18n="fRemain">What remains to be done, and why?</label>
+        <textarea id="remainText" data-i18n-ph="phRemain" placeholder="Missing part, damaged part, return visit needed…"></textarea>
+        <div class="errmsg" data-i18n="eRemain">Please state what remains to be done.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Final walkthrough -->
+  <section class="card">
+    <h2><span class="num">4</span><span data-i18n="s4title">Final walkthrough — customer</span></h2>
+    <p class="hint" data-i18n="s4hint">Walk through the finished job together. The customer checks each item that is true. Anything that is not right goes in “Exceptions” below — it will be part of the record.</p>
+    <div class="walk-list" id="walkList">
+      <label class="walk-item"><input type="checkbox" class="walk-check"><span data-i18n="w1">I personally inspected the finished work together with the technician.</span></label>
+      <label class="walk-item"><input type="checkbox" class="walk-check"><span data-i18n="w2">All parts and hardware were installed — nothing is missing.</span></label>
+      <label class="walk-item"><input type="checkbox" class="walk-check"><span data-i18n="w3">Doors, drawers, gates and moving parts (where applicable) open, close and work properly.</span></label>
+      <label class="walk-item"><input type="checkbox" class="walk-check"><span data-i18n="w4">The item/structure is stable, level and securely fastened.</span></label>
+      <label class="walk-item"><input type="checkbox" class="walk-check"><span data-i18n="w5">The work area was left clean — debris and packaging removed.</span></label>
+      <label class="walk-item"><input type="checkbox" class="walk-check"><span data-i18n="w6">No damage was caused to my property during the work.</span></label>
+      <label class="walk-item"><input type="checkbox" class="walk-check"><span data-i18n="w7">I received the product manual and any leftover parts.</span></label>
+    </div>
+    <p class="walk-progress" id="walkProgress"></p>
+    <div class="errmsg" id="walkErr" data-i18n="eWalk">Please check every walkthrough item — or note the exception below.</div>
+    <div class="field" style="margin-top:14px;">
+      <label for="exceptions" data-i18n="fExceptions">Exceptions or issues noticed during the walkthrough (optional)</label>
+      <textarea id="exceptions" data-i18n-ph="phExceptions" placeholder="Scratch, missing screw, part to be replaced… Write “none” if everything is fine."></textarea>
+    </div>
+  </section>
+
+  <!-- 5 · Signature -->
+  <section class="card">
+    <h2><span class="num">5</span><span data-i18n="s5title">Customer acceptance &amp; signature</span></h2>
+    <div class="accept-box" data-i18n="acceptText">By signing below, I confirm that I personally inspected the work described in this form together with the technician, that the walkthrough items above are true as noted, and that I accept the work in the condition described. Any exception is written in the notes above.</div>
     <div class="field">
-      <label for="techName">Technician</label>
-      <input type="text" id="techName" placeholder="Technician name">
-      <div class="errmsg">Please enter the technician's name.</div>
+      <label for="signerName" data-i18n="fSigner">Customer full name (printed)</label>
+      <input type="text" id="signerName" autocomplete="name" data-i18n-ph="phName" placeholder="Full name" value="">
+      <div class="errmsg" data-i18n="eSigner">Please print the name of the person signing.</div>
     </div>
-    <div class="field">
-      <label for="notes">Notes (optional)</label>
-      <textarea id="notes" placeholder="Any additional observations..."></textarea>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2><span class="num">4</span>Customer Signature</h2>
-    <label>The customer confirms the service order described above</label>
+    <label data-i18n="fSign">Sign with your finger</label>
     <div class="sig-wrap">
       <canvas id="sig"></canvas>
+      <div class="sig-line"></div>
     </div>
     <div class="sig-row">
-      <span class="sig-status" id="sigStatus">Sign below with your finger</span>
-      <button class="btn-clear" id="clearSig" type="button">Clear</button>
+      <span class="sig-status" id="sigStatus" data-i18n="sigEmpty">Not signed yet</span>
+      <button class="btn-clear" id="clearSig" type="button" data-i18n="clear">Clear</button>
     </div>
-    <div class="errmsg" id="sigErr" style="display:none;">Customer signature is required.</div>
-
-    <div class="confirm-row">
-      <input type="checkbox" id="confirmBox">
-      <label for="confirmBox" style="margin:0;font-weight:500;">I confirm the information above is accurate and the customer witnessed and approved the work.</label>
+    <div class="errmsg" id="sigErr" data-i18n="eSig">The customer's signature is required.</div>
+    <div class="field" style="margin-top:14px;">
+      <label for="techName" data-i18n="fTech">Technician name</label>
+      <input type="text" id="techName" data-i18n-ph="phTech" placeholder="Technician name" value="">
+      <div class="errmsg" data-i18n="eTech">Please enter the technician's name.</div>
     </div>
-  </div>
+    <p class="stamp" id="stampLine"></p>
+  </section>
 
 </main>
 
-<div class="submit-bar">
-  <button id="submitBtn">Complete &amp; Generate Record</button>
+<div class="submit-bar" id="submitBar">
+  <button id="submitBtn" data-i18n="submit">Complete &amp; generate record</button>
 </div>
+<p class="submit-note" data-i18n="submitNote">On completion, save the record image and keep it with the job paperwork.</p>
 
-<div id="successView">
-  <div class="check">✓</div>
-  <h2>Record completed</h2>
-  <p>Save or send this summary to the office.</p>
-  <div class="summary" id="summaryBox"></div>
-  <div class="actions">
-    <button id="newFormBtn">New form</button>
-    <button class="primary" id="printBtn">Save / Print PDF</button>
+<!-- Record view -->
+<div id="recordView">
+  <div class="check" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
   </div>
+  <h2 data-i18n="recTitle">Record completed</h2>
+  <p class="rec-sub" data-i18n="recSub">Download the record image and keep it with this job's paperwork — it is the signed proof of the walkthrough and acceptance.</p>
+  <div class="record" id="recordBox"></div>
+  <div class="actions">
+    <button class="primary" id="downloadBtn" data-i18n="download">Download record (image)</button>
+    <button id="copyBtn" data-i18n="copy">Copy text summary</button>
+    <button id="newFormBtn" data-i18n="newForm">Start a new form</button>
+  </div>
+  <p class="copy-ok" id="copyOk"></p>
 </div>
 
 <script>
 (function(){
-  // ---- equipment / choice option styling ----
-  const opts = document.querySelectorAll('.equip-opt');
-  opts.forEach(function(opt){
-    const input = opt.querySelector('input');
-    opt.addEventListener('click', function(e){
+  "use strict";
+  var jsWarn = document.getElementById("jsWarn");
+  if(jsWarn) jsWarn.style.display = "none";
+
+  /* ---------- i18n ---------- */
+  var I18N = {
+    en: {
+      eyebrow:"Service order · Job completion",
+      title:"Service Completion Form",
+      subtitle:"Filled out on site at the end of the job. The customer walks through the finished work with the technician and signs to confirm.",
+      langLabel:"Language / Idioma",
+      s1title:"Customer & job details",
+      fName:"Customer name", phName:"Full name", eName:"Please enter the customer's name.",
+      fAddress:"Service address", phAddress:"Street, number, city", eAddress:"Please enter the service address.",
+      fOrder:"Order / job number", phOrder:"e.g. 1971614", eOrder:"Please enter the order or job number.",
+      fDate:"Date of service",
+      fPhone:"Customer phone (optional)",
+      fServiceType:"Service type", stRepair:"Repair", stNew:"New assembly", eServiceType:"Please select the service type.",
+      s2title:"Work performed",
+      s2hint:"Select everything that was assembled or installed on this visit.",
+      eqGazebo:"Gazebo", eqPergola:"Pergola", eqGreenhouse:"Greenhouse", eqPlayset:"Playset",
+      eqGym:"Gym equipment", eqSauna:"Sauna", eqFurniture:"Furniture",
+      eqOutdoor:"Outdoor kitchen / bar", eqShed:"Shed / storage", eqOther:"Other",
+      phOther:"Specify the item", eEquip:"Please select at least one item.",
+      fWorkDesc:"Description of the work done",
+      phWorkDesc:"What was assembled/installed, model, size, where it was placed…",
+      eWorkDesc:"Please describe the work that was done.",
+      s3title:"Completion status",
+      fComplete:"Was the job fully completed on this visit?",
+      cYes:"Yes — 100% completed", cNo:"No — partially completed",
+      eComplete:"Please select one option.",
+      fRemain:"What remains to be done, and why?",
+      phRemain:"Missing part, damaged part, return visit needed…",
+      eRemain:"Please state what remains to be done.",
+      s4title:"Final walkthrough — customer",
+      s4hint:"Walk through the finished job together. The customer checks each item that is true. Anything that is not right goes in “Exceptions” below — it will be part of the record.",
+      w1:"I personally inspected the finished work together with the technician.",
+      w2:"All parts and hardware were installed — nothing is missing.",
+      w3:"Doors, drawers, gates and moving parts (where applicable) open, close and work properly.",
+      w4:"The item/structure is stable, level and securely fastened.",
+      w5:"The work area was left clean — debris and packaging removed.",
+      w6:"No damage was caused to my property during the work.",
+      w7:"I received the product manual and any leftover parts.",
+      eWalk:"Please check every walkthrough item — or note the exception below.",
+      fExceptions:"Exceptions or issues noticed during the walkthrough (optional)",
+      phExceptions:"Scratch, missing screw, part to be replaced… Write “none” if everything is fine.",
+      s5title:"Customer acceptance & signature",
+      acceptText:"By signing below, I confirm that I personally inspected the work described in this form together with the technician, that the walkthrough items above are true as noted, and that I accept the work in the condition described. Any exception is written in the notes above.",
+      fSigner:"Customer full name (printed)", eSigner:"Please print the name of the person signing.",
+      fSign:"Sign with your finger", sigEmpty:"Not signed yet", sigDone:"Signature captured",
+      clear:"Clear", eSig:"The customer's signature is required.",
+      fTech:"Technician name", phTech:"Technician name", eTech:"Please enter the technician's name.",
+      stampLabel:"Signed on this device:",
+      submit:"Complete & generate record",
+      submitNote:"On completion, save the record image and keep it with the job paperwork.",
+      recTitle:"Record completed",
+      recSub:"Download the record image and keep it with this job's paperwork — it is the signed proof of the walkthrough and acceptance.",
+      download:"Download record (image)", copy:"Copy text summary", newForm:"Start a new form",
+      copied:"Summary copied.",
+      walkProgress:function(a,b){ return a + " of " + b + " items confirmed"; },
+      walkDone:"All walkthrough items confirmed.",
+      rCustomer:"Customer", rAddress:"Address", rPhone:"Phone", rOrder:"Order / job #", rServiceType:"Service type",
+      rDate:"Date of service", rEquip:"Items", rWork:"Work done", rStatus:"Completion status",
+      rRemain:"Still to be done", rWalk:"Final walkthrough — confirmed by the customer",
+      rExceptions:"Exceptions noted", rNone:"None", rTech:"Technician", rSigner:"Signed by",
+      rSignedAt:"Date & time signed", rAccept:"Customer acceptance", rSignature:"Customer signature",
+      docTitle:"SERVICE COMPLETION RECORD",
+      docBy:"NorCal Assembly"
+    },
+    pt: {
+      eyebrow:"Ordem de serviço · Conclusão do trabalho",
+      title:"Formulário de Conclusão de Serviço",
+      subtitle:"Preenchido no local, ao final do trabalho. O cliente faz a vistoria do serviço concluído junto com o técnico e assina para confirmar.",
+      langLabel:"Language / Idioma",
+      s1title:"Cliente e dados do trabalho",
+      fName:"Nome do cliente", phName:"Nome completo", eName:"Informe o nome do cliente.",
+      fAddress:"Endereço do serviço", phAddress:"Rua, número, cidade", eAddress:"Informe o endereço do serviço.",
+      fOrder:"Número do pedido / job", phOrder:"ex.: 1971614", eOrder:"Informe o número do pedido ou do job.",
+      fDate:"Data do serviço",
+      fPhone:"Telefone do cliente (opcional)",
+      fServiceType:"Tipo de serviço", stRepair:"Reparo", stNew:"Montagem nova", eServiceType:"Selecione o tipo de serviço.",
+      s2title:"Trabalho realizado",
+      s2hint:"Marque tudo o que foi montado ou instalado nesta visita.",
+      eqGazebo:"Gazebo", eqPergola:"Pérgola", eqGreenhouse:"Estufa (greenhouse)", eqPlayset:"Playset / playground",
+      eqGym:"Equipamento de academia", eqSauna:"Sauna", eqFurniture:"Móveis",
+      eqOutdoor:"Cozinha externa / bar", eqShed:"Galpão / depósito", eqOther:"Outro",
+      phOther:"Especifique o item", eEquip:"Selecione pelo menos um item.",
+      fWorkDesc:"Descrição do trabalho realizado",
+      phWorkDesc:"O que foi montado/instalado, modelo, tamanho, onde foi colocado…",
+      eWorkDesc:"Descreva o trabalho realizado.",
+      s3title:"Status de conclusão",
+      fComplete:"O trabalho foi 100% concluído nesta visita?",
+      cYes:"Sim — 100% concluído", cNo:"Não — concluído parcialmente",
+      eComplete:"Selecione uma opção.",
+      fRemain:"O que falta concluir, e por quê?",
+      phRemain:"Peça faltando, peça danificada, retorno necessário…",
+      eRemain:"Informe o que falta concluir.",
+      s4title:"Vistoria final — cliente",
+      s4hint:"Façam a vistoria do trabalho concluído juntos. O cliente marca cada item verdadeiro. Qualquer problema vai em “Exceções” abaixo — e fará parte do registro.",
+      w1:"Eu vistoriei pessoalmente o trabalho concluído junto com o técnico.",
+      w2:"Todas as peças e ferragens foram instaladas — não falta nada.",
+      w3:"Portas, gavetas, portões e partes móveis (quando houver) abrem, fecham e funcionam corretamente.",
+      w4:"O item/estrutura está estável, nivelado e firmemente fixado.",
+      w5:"A área de trabalho foi deixada limpa — entulho e embalagens removidos.",
+      w6:"Nenhum dano foi causado à minha propriedade durante o trabalho.",
+      w7:"Recebi o manual do produto e as peças que sobraram.",
+      eWalk:"Marque todos os itens da vistoria — ou registre a exceção abaixo.",
+      fExceptions:"Exceções ou problemas notados na vistoria (opcional)",
+      phExceptions:"Arranhão, parafuso faltando, peça a trocar… Escreva “nenhum” se estiver tudo certo.",
+      s5title:"Aceite do cliente e assinatura",
+      acceptText:"Ao assinar abaixo, confirmo que vistoriei pessoalmente o trabalho descrito neste formulário junto com o técnico, que os itens da vistoria acima são verdadeiros conforme registrado, e que aceito o trabalho na condição descrita. Qualquer exceção está escrita nas observações acima.",
+      fSigner:"Nome completo do cliente (letra de forma)", eSigner:"Escreva o nome de quem está assinando.",
+      fSign:"Assine com o dedo", sigEmpty:"Ainda não assinado", sigDone:"Assinatura capturada",
+      clear:"Limpar", eSig:"A assinatura do cliente é obrigatória.",
+      fTech:"Nome do técnico", phTech:"Nome do técnico", eTech:"Informe o nome do técnico.",
+      stampLabel:"Assinado neste aparelho:",
+      submit:"Concluir e gerar o registro",
+      submitNote:"Ao concluir, salve a imagem do registro e guarde-a junto aos documentos do trabalho.",
+      recTitle:"Registro concluído",
+      recSub:"Baixe a imagem do registro e guarde-a junto aos documentos deste trabalho — é a prova assinada da vistoria e do aceite.",
+      download:"Baixar registro (imagem)", copy:"Copiar resumo em texto", newForm:"Preencher um novo formulário",
+      copied:"Resumo copiado.",
+      walkProgress:function(a,b){ return a + " de " + b + " itens confirmados"; },
+      walkDone:"Todos os itens da vistoria confirmados.",
+      rCustomer:"Cliente", rAddress:"Endereço", rPhone:"Telefone", rOrder:"Pedido / job nº", rServiceType:"Tipo de serviço",
+      rDate:"Data do serviço", rEquip:"Itens", rWork:"Trabalho realizado", rStatus:"Status de conclusão",
+      rRemain:"Ainda a concluir", rWalk:"Vistoria final — confirmada pelo cliente",
+      rExceptions:"Exceções registradas", rNone:"Nenhuma", rTech:"Técnico", rSigner:"Assinado por",
+      rSignedAt:"Data e hora da assinatura", rAccept:"Aceite do cliente", rSignature:"Assinatura do cliente",
+      docTitle:"REGISTRO DE CONCLUSÃO DE SERVIÇO",
+      docBy:"NorCal Assembly"
+    }
+  };
+  var lang = "en";
+  var T = I18N.en;
+
+  function applyLang(l){
+    lang = l; T = I18N[l];
+    document.documentElement.lang = (l === "pt") ? "pt-BR" : "en";
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if(typeof T[k] === "string") el.innerHTML = T[k];
+    });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-ph");
+      if(typeof T[k] === "string") el.setAttribute("placeholder", T[k]);
+    });
+    document.getElementById("langEn").classList.toggle("active", l === "en");
+    document.getElementById("langPt").classList.toggle("active", l === "pt");
+    updateWalkProgress();
+    updateStamp();
+    var st = document.getElementById("sigStatus");
+    st.textContent = hasSignature ? T.sigDone : T.sigEmpty;
+  }
+  document.getElementById("langEn").addEventListener("click", function(){ applyLang("en"); });
+  document.getElementById("langPt").addEventListener("click", function(){ applyLang("pt"); });
+
+  /* ---------- option styling ---------- */
+  document.querySelectorAll(".opt").forEach(function(opt){
+    var input = opt.querySelector("input");
+    opt.addEventListener("click", function(){
       setTimeout(function(){
-        if(input.type === 'radio'){
-          // sync the whole radio group's visual state
-          document.querySelectorAll('input[name="' + input.name + '"]').forEach(function(radio){
-            radio.closest('.equip-opt').classList.toggle('checked', radio.checked);
+        if(input.type === "radio"){
+          document.querySelectorAll('input[name="' + input.name + '"]').forEach(function(r){
+            r.closest(".opt").classList.toggle("checked", r.checked);
           });
-          document.getElementById('completeErr').style.display = 'none';
+          document.getElementById("completeErr").classList.remove("block");
+          if(input.name === "serviceType"){
+            document.getElementById("serviceTypeErr").classList.remove("block");
+          }
+          var partial = document.querySelector('input[name="complete"]:checked');
+          document.getElementById("remainRow").classList.toggle("show", !!partial && partial.value === "Partially completed");
         } else {
-          opt.classList.toggle('checked', input.checked);
+          opt.classList.toggle("checked", input.checked);
         }
-        if(input.id === 'otherCheck'){
-          document.getElementById('otherRow').classList.toggle('show', input.checked);
+        if(input.id === "otherCheck"){
+          document.getElementById("otherRow").classList.toggle("show", input.checked);
         }
-      },0);
+        if(opt.closest("#equipGrid")){
+          document.getElementById("equipErr").classList.remove("block");
+        }
+      }, 0);
     });
   });
 
-  // ---- signature pad ----
-  const canvas = document.getElementById('sig');
-  const ctx = canvas.getContext('2d');
-  let drawing = false, hasSignature = false;
-  let dpr = window.devicePixelRatio || 1;
+  /* ---------- walkthrough ---------- */
+  var walkChecks = Array.prototype.slice.call(document.querySelectorAll(".walk-check"));
+  function updateWalkProgress(){
+    var n = walkChecks.filter(function(c){ return c.checked; }).length;
+    var p = document.getElementById("walkProgress");
+    if(n === walkChecks.length){ p.textContent = T.walkDone; p.classList.add("done"); }
+    else { p.textContent = T.walkProgress(n, walkChecks.length); p.classList.remove("done"); }
+  }
+  walkChecks.forEach(function(c){
+    c.addEventListener("change", function(){
+      c.closest(".walk-item").classList.toggle("checked", c.checked);
+      document.getElementById("walkErr").classList.remove("block");
+      updateWalkProgress();
+    });
+  });
 
+  /* ---------- live stamp (appears only once a signature exists) ---------- */
+  var signatureTime = null;
+  function fmtStamp(d){
+    return d.toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US", {month:"short", day:"numeric", year:"numeric"}) +
+      " · " + d.toLocaleTimeString(lang === "pt" ? "pt-BR" : "en-US", {hour:"numeric", minute:"2-digit"});
+  }
+  function updateStamp(){
+    var el = document.getElementById("stampLine");
+    if(signatureTime){
+      el.innerHTML = T.stampLabel + " <b>" + fmtStamp(signatureTime) + "</b>";
+      el.style.display = "";
+    } else {
+      el.innerHTML = "";
+      el.style.display = "none";
+    }
+  }
+
+  /* ---------- signature pad ---------- */
+  var canvas = document.getElementById("sig");
+  var ctx = canvas.getContext("2d");
+  var drawing = false, hasSignature = false;
+  var inputMode = null; /* "pointer" | "touch" — whichever input started the stroke owns it */
+  var lastPoint = null;
+
+  function sizeCanvas(preserve){
+    var rect = canvas.getBoundingClientRect();
+    if(rect.width < 5 || rect.height < 5) return false;
+    var dpr = window.devicePixelRatio || 1;
+    var w = Math.round(rect.width * dpr), h = Math.round(rect.height * dpr);
+    if(canvas.width === w && canvas.height === h){
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#22282E";
+      return true;
+    }
+    /* Preserve the drawing synchronously via an offscreen copy — the old
+       async Image/data-URL restore could come back blank when two resizes
+       fired back to back (common on mobile when the URL bar shows/hides). */
+    var copy = null;
+    if(preserve && hasSignature && canvas.width > 0 && canvas.height > 0){
+      copy = document.createElement("canvas");
+      copy.width = canvas.width; copy.height = canvas.height;
+      copy.getContext("2d").drawImage(canvas, 0, 0);
+    }
+    canvas.width = w; canvas.height = h;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.lineWidth = 2.4; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#22282E";
+    if(copy) ctx.drawImage(copy, 0, 0, rect.width, rect.height);
+    return true;
+  }
   function resizeCanvas(){
-    const rect = canvas.getBoundingClientRect();
-    // Guard against a zero-size read (can happen if this runs before the
-    // browser has finished laying out the page, e.g. a local file preview).
-    if(rect.width < 5 || rect.height < 5){
-      requestAnimationFrame(resizeCanvas);
-      return;
-    }
-    const data = hasSignature ? canvas.toDataURL() : null;
-    canvas.width = rect.width * dpr;
-    canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
-    ctx.lineWidth = 2.2;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#2B221B';
-    if(data){
-      const img = new Image();
-      img.onload = function(){ ctx.drawImage(img, 0, 0, rect.width, rect.height); };
-      img.src = data;
-    }
+    if(drawing) return; /* never reset the pad mid-stroke */
+    if(!sizeCanvas(true)) requestAnimationFrame(resizeCanvas);
   }
-  // Double rAF so we resize only after the browser has committed layout —
-  // important on local/offline file views where the first paint can lag.
+  var resizeTimer = null;
+  function scheduleResize(){
+    if(resizeTimer) clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resizeCanvas, 180);
+  }
   requestAnimationFrame(function(){ requestAnimationFrame(resizeCanvas); });
-  window.addEventListener('resize', resizeCanvas);
-  window.addEventListener('orientationchange', function(){ setTimeout(resizeCanvas, 200); });
+  window.addEventListener("load", resizeCanvas);
+  window.addEventListener("resize", scheduleResize);
+  window.addEventListener("orientationchange", function(){ setTimeout(resizeCanvas, 250); });
 
-  function pos(e){
-    const rect = canvas.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  function pointFrom(clientX, clientY){
+    var rect = canvas.getBoundingClientRect();
+    return { x: clientX - rect.left, y: clientY - rect.top };
   }
-  function start(e){
+  function markSigned(){
+    if(hasSignature) return;
+    hasSignature = true;
+    signatureTime = new Date();
+    updateStamp();
+    var s = document.getElementById("sigStatus");
+    s.textContent = T.sigDone; s.classList.add("done");
+    document.getElementById("sigErr").classList.remove("block");
+  }
+  function beginStroke(p){
+    sizeCanvas(true); /* make sure the backing store matches the display size */
+    drawing = true; lastPoint = p;
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x + 0.1, p.y + 0.1); ctx.stroke();
+    markSigned();
+  }
+  function extendStroke(p){
+    if(!drawing || !lastPoint) return;
+    ctx.beginPath(); ctx.moveTo(lastPoint.x, lastPoint.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    lastPoint = p;
+  }
+  function finishStroke(){
+    drawing = false; inputMode = null; lastPoint = null;
+    scheduleResize(); /* apply any resize that was deferred while drawing */
+  }
+
+  /* Pointer events (desktop, Android, modern browsers) */
+  function onPointerDown(e){
+    if(inputMode === "touch") return;
+    if(e.isPrimary === false) return;
     if(e.cancelable) e.preventDefault();
-    drawing = true;
+    inputMode = "pointer";
     if(canvas.setPointerCapture && e.pointerId !== undefined){
       try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
     }
-    const p = pos(e);
-    ctx.beginPath();
-    ctx.moveTo(p.x, p.y);
-    // draw a dot for a simple tap, in case no move follows
-    ctx.lineTo(p.x + 0.1, p.y + 0.1);
-    ctx.stroke();
+    beginStroke(pointFrom(e.clientX, e.clientY));
   }
-  function move(e){
-    if(!drawing) return;
+  function onPointerMove(e){
+    if(!drawing || inputMode !== "pointer") return;
     if(e.cancelable) e.preventDefault();
-    const p = pos(e);
-    ctx.lineTo(p.x, p.y);
-    ctx.stroke();
-    if(!hasSignature){
-      hasSignature = true;
-      document.getElementById('sigStatus').textContent = 'Signature captured';
-      document.getElementById('sigStatus').classList.add('done');
-    }
+    var pts = null;
+    if(e.getCoalescedEvents){ try{ pts = e.getCoalescedEvents(); }catch(err){} }
+    if(!pts || !pts.length) pts = [e];
+    for(var i = 0; i < pts.length; i++) extendStroke(pointFrom(pts[i].clientX, pts[i].clientY));
   }
-  function end(e){
-    if(!drawing) return;
-    drawing = false;
+  function onPointerEnd(e){
+    if(inputMode !== "pointer") return;
     if(canvas.releasePointerCapture && e && e.pointerId !== undefined){
       try{ canvas.releasePointerCapture(e.pointerId); }catch(err){}
     }
+    finishStroke();
   }
-
   if(window.PointerEvent){
-    canvas.addEventListener('pointerdown', start, {passive:false});
-    canvas.addEventListener('pointermove', move, {passive:false});
-    canvas.addEventListener('pointerup', end);
-    canvas.addEventListener('pointercancel', end);
-    canvas.addEventListener('pointerleave', end);
+    canvas.addEventListener("pointerdown", onPointerDown, {passive:false});
+    canvas.addEventListener("pointermove", onPointerMove, {passive:false});
+    canvas.addEventListener("pointerup", onPointerEnd);
+    canvas.addEventListener("pointercancel", onPointerEnd);
+    canvas.addEventListener("pointerleave", onPointerEnd);
   } else {
-    // Fallback for older browsers without Pointer Events support
-    canvas.addEventListener('mousedown', start);
-    canvas.addEventListener('mousemove', move);
-    window.addEventListener('mouseup', end);
-    canvas.addEventListener('touchstart', function(e){ start(e.touches[0]); }, {passive:false});
-    canvas.addEventListener('touchmove', function(e){ e.preventDefault(); move(e.touches[0]); }, {passive:false});
-    canvas.addEventListener('touchend', end);
-    canvas.addEventListener('touchcancel', end);
+    canvas.addEventListener("mousedown", function(e){
+      if(inputMode) return;
+      inputMode = "pointer";
+      beginStroke(pointFrom(e.clientX, e.clientY));
+    });
+    canvas.addEventListener("mousemove", function(e){
+      if(drawing && inputMode === "pointer") extendStroke(pointFrom(e.clientX, e.clientY));
+    });
+    window.addEventListener("mouseup", function(){ if(inputMode === "pointer") finishStroke(); });
   }
 
-  document.getElementById('clearSig').addEventListener('click', function(){
-    ctx.save();
-    ctx.setTransform(1,0,0,1,0,0);
-    ctx.clearRect(0,0,canvas.width,canvas.height);
-    ctx.restore();
-    hasSignature = false;
-    ctx.beginPath();
-    const s = document.getElementById('sigStatus');
-    s.textContent = 'Sign below with your finger';
-    s.classList.remove('done');
-    document.getElementById('sigErr').style.display = 'none';
+  /* Touch events — always registered. iOS Safari long ignored the
+     touch-action CSS property, and preventDefault() on pointer events does
+     not stop page scrolling there, so without these non-passive touch
+     handlers a finger drag on the pad just scrolls the page and the
+     signature never registers. When a pointer handler already owns the
+     stroke, these only block the scroll and do not draw a second time. */
+  function onTouchStart(e){
+    if(e.cancelable) e.preventDefault();
+    if(drawing) return;
+    var t = e.changedTouches[0];
+    if(!t) return;
+    inputMode = "touch";
+    beginStroke(pointFrom(t.clientX, t.clientY));
+  }
+  function onTouchMove(e){
+    if(e.cancelable) e.preventDefault();
+    if(!drawing || inputMode !== "touch") return;
+    var t = e.changedTouches[0];
+    if(t) extendStroke(pointFrom(t.clientX, t.clientY));
+  }
+  function onTouchEnd(e){
+    if(e.cancelable) e.preventDefault();
+    if(inputMode !== "touch") return;
+    finishStroke();
+  }
+  canvas.addEventListener("touchstart", onTouchStart, {passive:false});
+  canvas.addEventListener("touchmove", onTouchMove, {passive:false});
+  canvas.addEventListener("touchend", onTouchEnd, {passive:false});
+  canvas.addEventListener("touchcancel", onTouchEnd, {passive:false});
+  canvas.addEventListener("gesturestart", function(e){ e.preventDefault(); });
+
+  document.getElementById("clearSig").addEventListener("click", function(){
+    drawing = false; inputMode = null; lastPoint = null;
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore();
+    hasSignature = false; signatureTime = null; updateStamp();
+    var s = document.getElementById("sigStatus");
+    s.textContent = T.sigEmpty; s.classList.remove("done");
   });
 
-  // ---- validation & submit ----
-  function setErr(fieldEl, on){
-    fieldEl.classList.toggle('err', on);
+  /* ---------- helpers ---------- */
+  function esc(s){
+    return (s || "").replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function val(id){ return document.getElementById(id).value.trim(); }
+  function fieldErr(id, on){
+    var el = document.getElementById(id);
+    var f = el.closest(".field");
+    if(f) f.classList.toggle("err", on);
+    return !on;
   }
 
-  document.getElementById('submitBtn').addEventListener('click', function(){
-    let ok = true;
+  var recordData = null;
 
-    const req = ['clientName','address','orderNum','techName'];
-    req.forEach(function(id){
-      const el = document.getElementById(id);
-      const fieldEl = el.closest('.field');
-      const empty = !el.value.trim();
-      setErr(fieldEl, empty);
-      if(empty) ok = false;
-    });
+  /* ---------- submit ---------- */
+  document.getElementById("submitBtn").addEventListener("click", function(){
+    var ok = true;
+    if(!fieldErr("clientName", !val("clientName"))) ok = false;
+    if(!fieldErr("address", !val("address"))) ok = false;
+    if(!fieldErr("orderNum", !val("orderNum"))) ok = false;
+    if(!fieldErr("workDesc", !val("workDesc"))) ok = false;
+    if(!fieldErr("signerName", !val("signerName"))) ok = false;
+    if(!fieldErr("techName", !val("techName"))) ok = false;
 
-    const checkedEquip = Array.from(document.querySelectorAll('#equipGrid .equip-opt input:checked'));
-    const equipErr = document.getElementById('equipErr');
-    if(checkedEquip.length === 0){
-      equipErr.style.display = 'block';
-      ok = false;
-    } else {
-      equipErr.style.display = 'none';
-    }
+    var checkedEquip = Array.prototype.slice.call(document.querySelectorAll("#equipGrid input:checked"));
+    var equipErr = document.getElementById("equipErr");
+    if(checkedEquip.length === 0){ equipErr.classList.add("block"); ok = false; }
+    else equipErr.classList.remove("block");
 
-    const completeChoice = document.querySelector('input[name="complete"]:checked');
-    const completeErr = document.getElementById('completeErr');
-    if(!completeChoice){
-      completeErr.style.display = 'block';
-      ok = false;
-    } else {
-      completeErr.style.display = 'none';
-    }
+    var serviceTypeChoice = document.querySelector('input[name="serviceType"]:checked');
+    var serviceTypeErr = document.getElementById("serviceTypeErr");
+    if(!serviceTypeChoice){ serviceTypeErr.classList.add("block"); ok = false; }
+    else serviceTypeErr.classList.remove("block");
 
-    const sigErr = document.getElementById('sigErr');
-    if(!hasSignature){
-      sigErr.style.display = 'block';
-      ok = false;
-    } else {
-      sigErr.style.display = 'none';
-    }
+    var completeChoice = document.querySelector('input[name="complete"]:checked');
+    var completeErr = document.getElementById("completeErr");
+    if(!completeChoice){ completeErr.classList.add("block"); ok = false; }
+    else completeErr.classList.remove("block");
 
-    if(!document.getElementById('confirmBox').checked){
-      ok = false;
-      document.getElementById('confirmBox').parentElement.style.outline = '2px solid #B23A2E';
-      document.getElementById('confirmBox').parentElement.style.borderRadius = '8px';
-    } else {
-      document.getElementById('confirmBox').parentElement.style.outline = 'none';
-    }
+    var partial = completeChoice && completeChoice.value === "Partially completed";
+    if(partial && !fieldErr("remainText", !val("remainText"))) ok = false;
+    if(!partial) fieldErr("remainText", false);
+
+    var allWalk = walkChecks.every(function(c){ return c.checked; });
+    var walkErr = document.getElementById("walkErr");
+    if(!allWalk){ walkErr.classList.add("block"); ok = false; }
+    else walkErr.classList.remove("block");
+
+    var sigErr = document.getElementById("sigErr");
+    if(!hasSignature){ sigErr.classList.add("block"); ok = false; }
+    else sigErr.classList.remove("block");
 
     if(!ok){
-      const firstErr = document.querySelector('.field.err, #equipErr[style*="block"], #completeErr[style*="block"], #sigErr[style*="block"]');
-      if(firstErr) firstErr.scrollIntoView({behavior:'smooth', block:'center'});
+      var firstErr = document.querySelector(".field.err, .errmsg.block");
+      if(firstErr) firstErr.scrollIntoView({behavior:"smooth", block:"center"});
       return;
     }
 
-    // build summary
-    const equipList = checkedEquip.map(function(c){
-      return c.id === 'otherCheck' ? (document.getElementById('otherText').value.trim() || 'Other') : c.value;
-    }).join(', ');
+    var now = new Date();
+    var dateVal = document.getElementById("visitDate").value;
+    var dateFmt = dateVal
+      ? new Date(dateVal + "T00:00:00").toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US", {month:"short", day:"numeric", year:"numeric"})
+      : fmtStamp(now).split(" · ")[0];
 
-    const dateVal = document.getElementById('visitDate').value;
-    const dateFmt = dateVal ? new Date(dateVal + 'T00:00:00').toLocaleDateString('en-US') : '—';
+    var equipList = checkedEquip.map(function(c){
+      if(c.id === "otherCheck") return val("otherText") || c.value;
+      var lbl = c.closest(".opt").querySelector("[data-i18n]");
+      return lbl ? lbl.textContent : c.value;
+    });
 
-    const sigDataUrl = canvas.toDataURL('image/png');
+    var walkTexts = walkChecks.map(function(c){
+      return c.closest(".walk-item").querySelector("[data-i18n]").textContent;
+    });
 
-    document.getElementById('summaryBox').innerHTML =
-      '<b>Customer:</b> ' + esc(document.getElementById('clientName').value) + '<br>' +
-      '<b>Address:</b> ' + esc(document.getElementById('address').value) + '<br>' +
-      '<b>Order #:</b> ' + esc(document.getElementById('orderNum').value) + ' &nbsp; <b>Date:</b> ' + dateFmt +
-      '<hr>' +
-      '<b>Equipment:</b> ' + esc(equipList) +
-      '<hr>' +
-      '<b>Order 100% completed:</b> ' + esc(completeChoice.value) +
-      (document.getElementById('notes').value.trim()
-        ? '<br><b>Notes:</b><br>' + esc(document.getElementById('notes').value).replace(/\n/g,'<br>')
-        : '') +
-      '<hr>' +
-      '<b>Technician:</b> ' + esc(document.getElementById('techName').value) +
-      '<hr>' +
-      '<b>Customer signature:</b><br><img src="' + sigDataUrl + '" style="max-width:100%;border:1px solid #DCD2C0;border-radius:6px;margin-top:6px;background:#fff;">';
+    var serviceTypeLabel = "";
+    if(serviceTypeChoice){
+      var stLbl = serviceTypeChoice.closest(".opt").querySelector("[data-i18n]");
+      serviceTypeLabel = stLbl ? stLbl.textContent : serviceTypeChoice.value;
+    }
 
-    document.getElementById('formView').style.display = 'none';
-    document.querySelector('.submit-bar').style.display = 'none';
-    document.getElementById('successView').style.display = 'block';
-    window.scrollTo({top:0, behavior:'smooth'});
+    recordData = {
+      customer: val("clientName"),
+      address: val("address"),
+      phone: val("clientPhone"),
+      order: val("orderNum"),
+      date: dateFmt,
+      equip: equipList,
+      work: val("workDesc"),
+      status: completeChoice.value === "Fully completed" ? T.cYes.replace(" — 100%", "") + " (100%)" : completeChoice.value,
+      statusRaw: completeChoice.value,
+      remain: partial ? val("remainText") : "",
+      walk: walkTexts,
+      exceptions: val("exceptions"),
+      signer: val("signerName"),
+      serviceType: serviceTypeLabel,
+      serviceTypeRaw: serviceTypeChoice ? serviceTypeChoice.value : "",
+      tech: val("techName"),
+      signedAt: fmtStamp(signatureTime || now),
+      accept: T.acceptText,
+      sig: canvas.toDataURL("image/png")
+    };
+
+    renderRecord();
+    document.getElementById("formView").style.display = "none";
+    document.getElementById("submitBar").style.display = "none";
+    document.querySelector(".submit-note").style.display = "none";
+    document.getElementById("langBar").style.display = "none";
+    document.getElementById("recordView").style.display = "block";
+    window.scrollTo({top:0, behavior:"smooth"});
   });
 
-  function esc(s){
-    return (s || '').replace(/[&<>"']/g, function(c){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
+  function renderRecord(){
+    var d = recordData;
+    var html = "";
+    html += "<h3>" + esc(T.rCustomer) + "</h3>";
+    html += '<div class="row"><b>' + esc(d.customer) + "</b></div>";
+    html += '<div class="row"><span class="lbl">' + esc(T.rAddress) + ":</span> " + esc(d.address) + "</div>";
+    if(d.phone) html += '<div class="row"><span class="lbl">' + esc(T.rPhone) + ":</span> " + esc(d.phone) + "</div>";
+    html += '<div class="row"><span class="lbl">' + esc(T.rOrder) + ":</span> " + esc(d.order) +
+            ' &nbsp;·&nbsp; <span class="lbl">' + esc(T.rDate) + ":</span> " + esc(d.date) + "</div>";
+    html += '<div class="row"><span class="lbl">' + esc(T.rServiceType) + ":</span> <b>" + esc(d.serviceType) + "</b></div>";
+    html += "<hr><h3>" + esc(T.s2title) + "</h3>";
+    html += '<div class="row"><span class="lbl">' + esc(T.rEquip) + ":</span> " + esc(d.equip.join(", ")) + "</div>";
+    html += '<div class="row"><span class="lbl">' + esc(T.rWork) + ":</span> " + esc(d.work).replace(/\n/g, "<br>") + "</div>";
+    html += '<div class="row"><span class="lbl">' + esc(T.rStatus) + ":</span> <b>" + esc(d.statusRaw === "Fully completed" ? (lang === "pt" ? "Concluído (100%)" : "Fully completed (100%)") : (lang === "pt" ? "Parcialmente concluído" : "Partially completed")) + "</b></div>";
+    if(d.remain) html += '<div class="row"><span class="lbl">' + esc(T.rRemain) + ":</span> " + esc(d.remain).replace(/\n/g, "<br>") + "</div>";
+    html += "<hr><h3>" + esc(T.rWalk) + "</h3><ul>";
+    d.walk.forEach(function(w){ html += "<li>✓ " + esc(w) + "</li>"; });
+    html += "</ul>";
+    html += '<div class="row"><span class="lbl">' + esc(T.rExceptions) + ":</span> " +
+            (d.exceptions ? esc(d.exceptions).replace(/\n/g, "<br>") : esc(T.rNone)) + "</div>";
+    html += "<hr><h3>" + esc(T.rAccept) + "</h3>";
+    html += '<p class="accept">' + esc(d.accept) + "</p>";
+    html += '<div class="row"><span class="lbl">' + esc(T.rSigner) + ":</span> <b>" + esc(d.signer) + "</b></div>";
+    html += '<div class="row"><span class="lbl">' + esc(T.rSignedAt) + ":</span> " + esc(d.signedAt) + "</div>";
+    html += '<div class="row"><span class="lbl">' + esc(T.rTech) + ":</span> " + esc(d.tech) + "</div>";
+    html += '<div class="row" style="margin-top:8px;"><span class="lbl">' + esc(T.rSignature) + ':</span><br><img class="sigimg" alt="' + esc(T.rSignature) + '" src="' + d.sig + '"></div>';
+    document.getElementById("recordBox").innerHTML = html;
   }
 
-  document.getElementById('printBtn').addEventListener('click', function(){
-    window.print();
+  function summaryText(){
+    var d = recordData;
+    var lines = [];
+    lines.push(T.docTitle + " — " + T.docBy);
+    lines.push("----------------------------------------");
+    lines.push(T.rCustomer + ": " + d.customer);
+    lines.push(T.rAddress + ": " + d.address);
+    if(d.phone) lines.push(T.rPhone + ": " + d.phone);
+    lines.push(T.rOrder + ": " + d.order + " · " + T.rDate + ": " + d.date);
+    lines.push(T.rServiceType + ": " + d.serviceType);
+    lines.push(T.rEquip + ": " + d.equip.join(", "));
+    lines.push(T.rWork + ": " + d.work);
+    lines.push(T.rStatus + ": " + (d.statusRaw === "Fully completed" ? "100%" : d.statusRaw));
+    if(d.remain) lines.push(T.rRemain + ": " + d.remain);
+    lines.push(T.rWalk + ":");
+    d.walk.forEach(function(w){ lines.push("  ✓ " + w); });
+    lines.push(T.rExceptions + ": " + (d.exceptions || T.rNone));
+    lines.push(T.rSigner + ": " + d.signer);
+    lines.push(T.rSignedAt + ": " + d.signedAt);
+    lines.push(T.rTech + ": " + d.tech);
+    return lines.join("\n");
+  }
+
+  /* ---------- download record as PNG ---------- */
+  document.getElementById("downloadBtn").addEventListener("click", function(){
+    if(!recordData) return;
+    var d = recordData;
+    var W = 920, PAD = 56, scale = 2;
+    var c = document.createElement("canvas");
+    var g = c.getContext("2d");
+    var maxW = W - PAD * 2;
+
+    function wrap(text, font, width){
+      g.font = font;
+      var words = String(text).split(/\s+/), lines = [], line = "";
+      words.forEach(function(w){
+        var test = line ? line + " " + w : w;
+        if(g.measureText(test).width > width && line){ lines.push(line); line = w; }
+        else line = test;
+      });
+      if(line) lines.push(line);
+      return lines.length ? lines : [""];
+    }
+
+    // First pass: measure height
+    var F = {
+      title:"700 30px sans-serif", sub:"600 17px sans-serif",
+      h:"700 15px sans-serif", body:"19px sans-serif", bold:"700 19px sans-serif",
+      small:"16px sans-serif", accept:"italic 16px sans-serif"
+    };
+    var y = 0;
+    var ops = [];
+    function push(fn){ ops.push(fn); }
+    function text(txt, font, color, gapAfter, lh){
+      var lines = wrap(txt, font, maxW);
+      var h = lines.length * (lh || 26);
+      var yy = y; y += h + (gapAfter || 8);
+      push(function(gg){
+        gg.font = font; gg.fillStyle = color;
+        lines.forEach(function(ln, i){ gg.fillText(ln, PAD, yy + (lh || 26) * (i + 1) - 7); });
+      });
+    }
+    function rule(gapAfter){
+      var yy = y + 4; y += 14 + (gapAfter || 6);
+      push(function(gg){
+        gg.strokeStyle = "#D3D9DE"; gg.lineWidth = 1.5;
+        gg.beginPath(); gg.moveTo(PAD, yy); gg.lineTo(W - PAD, yy); gg.stroke();
+      });
+    }
+    function spacer(h){ y += h; }
+
+    y = 150; // header band
+    text(T.rCustomer + ": " + d.customer, F.bold, "#22282E", 2);
+    text(T.rAddress + ": " + d.address, F.body, "#22282E", 2);
+    if(d.phone) text(T.rPhone + ": " + d.phone, F.body, "#22282E", 2);
+    text(T.rOrder + ": " + d.order + "   ·   " + T.rDate + ": " + d.date, F.body, "#22282E", 4);
+    text(T.rServiceType + ": " + d.serviceType, F.bold, "#22282E", 4);
+    rule(4);
+    text(T.s2title.toUpperCase(), F.h, "#46545F", 4);
+    text(T.rEquip + ": " + d.equip.join(", "), F.body, "#22282E", 2);
+    text(T.rWork + ": " + d.work, F.body, "#22282E", 2);
+    text(T.rStatus + ": " + (d.statusRaw === "Fully completed" ? "100%" : d.statusRaw), F.bold, "#22282E", 2);
+    if(d.remain) text(T.rRemain + ": " + d.remain, F.body, "#B23A2E", 2);
+    rule(4);
+    text(T.rWalk.toUpperCase(), F.h, "#46545F", 4);
+    d.walk.forEach(function(w){ text("✓  " + w, F.body, "#22282E", 1, 25); });
+    spacer(4);
+    text(T.rExceptions + ": " + (d.exceptions || T.rNone), F.body, "#22282E", 2);
+    rule(4);
+    text(T.rAccept.toUpperCase(), F.h, "#46545F", 4);
+    text(d.accept, F.accept, "#4A5560", 4, 24);
+    text(T.rSigner + ": " + d.signer, F.bold, "#22282E", 2);
+    text(T.rSignedAt + ": " + d.signedAt, F.body, "#22282E", 2);
+    text(T.rTech + ": " + d.tech, F.body, "#22282E", 6);
+    var sigH = 190, sigY = y + 10;
+    y += sigH + 46;
+
+    c.width = W * scale; c.height = y * scale;
+    g.scale(scale, scale);
+    g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, y);
+    // header band
+    g.fillStyle = "#2E353B"; g.fillRect(0, 0, W, 118);
+    g.fillStyle = "#B9C6D2"; g.font = "700 14px sans-serif";
+    g.fillText(T.docBy.toUpperCase(), PAD, 42);
+    g.fillStyle = "#F2F4F6"; g.font = F.title;
+    g.fillText(T.docTitle, PAD, 84);
+    ops.forEach(function(fn){ fn(g); });
+    // signature
+    g.font = F.h; g.fillStyle = "#46545F";
+    g.fillText(T.rSignature.toUpperCase(), PAD, sigY);
+    var img = new Image();
+    img.onload = function(){
+      var iw = Math.min(520, img.width / (window.devicePixelRatio || 1));
+      var ih = iw * (img.height / img.width);
+      if(ih > sigH - 20){ iw = iw * (sigH - 20) / ih; ih = sigH - 20; }
+      g.strokeStyle = "#D3D9DE"; g.lineWidth = 1.5;
+      g.strokeRect(PAD, sigY + 12, iw + 16, ih + 16);
+      g.drawImage(img, PAD + 8, sigY + 20, iw, ih);
+      c.toBlob(function(blob){
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "service-record-" + (d.order || "job").replace(/[^\w-]+/g, "_") + ".png";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+      }, "image/png");
+    };
+    img.src = d.sig;
   });
-  document.getElementById('newFormBtn').addEventListener('click', function(){
+
+  /* ---------- copy summary ---------- */
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    if(!recordData) return;
+    var txt = summaryText();
+    var done = function(){
+      var el = document.getElementById("copyOk");
+      el.textContent = T.copied;
+      setTimeout(function(){ el.textContent = ""; }, 3000);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); done(); });
+    } else { fallbackCopy(txt); done(); }
+  });
+  function fallbackCopy(txt){
+    var ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    ta.remove();
+  }
+
+  document.getElementById("newFormBtn").addEventListener("click", function(){
     window.location.reload();
   });
 
-  // default date = today
-  document.getElementById('visitDate').valueAsDate = new Date();
+  /* ---------- init ---------- */
+  /* Blank form: every field starts empty, ready to fill in at the next job. */
+  applyLang("en");
+  updateStamp();
 })();
 </script>
-
 </body>
 </html>
