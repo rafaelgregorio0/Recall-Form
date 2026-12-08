@@ -419,7 +419,6 @@
       <input type="text" id="techName" data-i18n-ph="phTech" placeholder="Technician name" value="">
       <div class="errmsg" data-i18n="eTech">Please enter the technician's name.</div>
     </div>
-    <p class="stamp" id="stampLine"></p>
   </section>
 
 </main>
@@ -654,16 +653,8 @@
     return d.toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US", {month:"short", day:"numeric", year:"numeric"}) +
       " · " + d.toLocaleTimeString(lang === "pt" ? "pt-BR" : "en-US", {hour:"numeric", minute:"2-digit"});
   }
-  function updateStamp(){
-    var el = document.getElementById("stampLine");
-    if(signatureTime){
-      el.innerHTML = T.stampLabel + " <b>" + fmtStamp(signatureTime) + "</b>";
-      el.style.display = "";
-    } else {
-      el.innerHTML = "";
-      el.style.display = "none";
-    }
-  }
+  /* Signature date/time is intentionally not shown or recorded. */
+  function updateStamp(){}
 
   /* ---------- signature pad ---------- */
   var canvas = document.getElementById("sig");
@@ -923,7 +914,6 @@
       serviceType: serviceTypeLabel,
       serviceTypeRaw: serviceTypeChoice ? serviceTypeChoice.value : "",
       tech: val("techName"),
-      signedAt: fmtStamp(signatureTime || now),
       accept: T.acceptText,
       sig: canvas.toDataURL("image/png")
     };
@@ -960,7 +950,6 @@
     html += "<hr><h3>" + esc(T.rAccept) + "</h3>";
     html += '<p class="accept">' + esc(d.accept) + "</p>";
     html += '<div class="row"><span class="lbl">' + esc(T.rSigner) + ":</span> <b>" + esc(d.signer) + "</b></div>";
-    html += '<div class="row"><span class="lbl">' + esc(T.rSignedAt) + ":</span> " + esc(d.signedAt) + "</div>";
     html += '<div class="row"><span class="lbl">' + esc(T.rTech) + ":</span> " + esc(d.tech) + "</div>";
     html += '<div class="row" style="margin-top:8px;"><span class="lbl">' + esc(T.rSignature) + ':</span><br><img class="sigimg" alt="' + esc(T.rSignature) + '" src="' + d.sig + '"></div>';
     document.getElementById("recordBox").innerHTML = html;
@@ -984,7 +973,6 @@
     d.walk.forEach(function(w){ lines.push("  ✓ " + w); });
     lines.push(T.rExceptions + ": " + (d.exceptions || T.rNone));
     lines.push(T.rSigner + ": " + d.signer);
-    lines.push(T.rSignedAt + ": " + d.signedAt);
     lines.push(T.rTech + ": " + d.tech);
     return lines.join("\n");
   }
@@ -1058,7 +1046,6 @@
     text(T.rAccept.toUpperCase(), F.h, "#46545F", 4);
     text(d.accept, F.accept, "#4A5560", 4, 24);
     text(T.rSigner + ": " + d.signer, F.bold, "#22282E", 2);
-    text(T.rSignedAt + ": " + d.signedAt, F.body, "#22282E", 2);
     text(T.rTech + ": " + d.tech, F.body, "#22282E", 6);
     var sigH = 190, sigY = y + 10;
     y += sigH + 46;
